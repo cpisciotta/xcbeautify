@@ -11,6 +11,8 @@ import Foundation
 
 /// Maps raw `xcodebuild` output to a `CaptureGroup`.
 package final class Parser {
+    private static let zeroWidthSpace = "\u{200B}"
+
     private lazy var captureGroupTypes: [any CaptureGroup.Type] = [
         // START SORT
         AggregateTargetCaptureGroup.self,
@@ -164,6 +166,23 @@ package final class Parser {
         if line.isEmpty {
             return nil
         }
+
+        // Swift Testing prefixes a line with a zero-width space (U+200B) when the line is written
+        // while other tests are still running, which is always the case for the completion line of
+        // a parameterised test: its argument cases run concurrently.
+        //
+        // Every Swift Testing pattern here is anchored `^[^ ] +`, meaning "the status symbol, then
+        // a space". A leading U+200B is matched by `[^ ]` instead of the symbol, the following
+        // `+` then finds the symbol rather than a space, and the line matches nothing at all. With
+        // `preserveUnbeautifiedLines` disabled it is dropped, so a passing `@Test(arguments:)`
+        // produces no output whatsoever, and a failing one loses its result line.
+        //
+        // Stripping here rather than in each pattern keeps the capture groups reading as the
+        // documented Swift Testing output, and leaves unrecognized lines untouched for callers
+        // that preserve them.
+        let line = line.hasPrefix(Self.zeroWidthSpace)
+            ? String(line.drop { $0 == Character(Self.zeroWidthSpace) })
+            : line
 
         for (index, captureGroupType) in captureGroupTypes.enumerated() {
             guard let groups = captureGroupType.regex.captureGroups(for: line) else { continue }

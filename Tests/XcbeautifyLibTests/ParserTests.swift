@@ -275,6 +275,25 @@ struct ParserTests {
         #expect(captureGroup.timeTaken == "3.0")
     }
 
+    /// Swift Testing prefixes a line with U+200B when it is written while other tests are still
+    /// running. That is always true of a parameterised test's completion line, because its
+    /// argument cases run concurrently — so without this the *only* output a passing
+    /// `@Test(arguments:)` produces is nothing at all.
+    @Test func matchSwiftTestingTestPassedWithZeroWidthSpacePrefix() throws {
+        let input = "\u{200B}􁁛 Test \"SampleTest\" with 2 test cases passed after 3.0 seconds."
+        let captureGroup = try #require(parser.parse(line: input) as? SwiftTestingTestPassedCaptureGroup)
+        #expect(captureGroup.testName == "\"SampleTest\" with 2 test cases")
+        #expect(captureGroup.timeTaken == "3.0")
+    }
+
+    @Test func matchSwiftTestingTestFailedWithZeroWidthSpacePrefix() throws {
+        let input = "\u{200B}􀢄 Test \"SampleTest\" with 2 test cases failed after 2.5 seconds with 1 issue."
+        let captureGroup = try #require(parser.parse(line: input) as? SwiftTestingTestFailedCaptureGroup)
+        #expect(captureGroup.testName == "\"SampleTest\" with 2 test cases")
+        #expect(captureGroup.timeTaken == "2.5")
+        #expect(captureGroup.numberOfIssues == 1)
+    }
+
     @Test func matchSwiftTestingTestSkipped() throws {
         let input = #"􀙟 Test "SkippedTest" skipped."#
         let captureGroup = try #require(parser.parse(line: input) as? SwiftTestingTestSkippedCaptureGroup)
