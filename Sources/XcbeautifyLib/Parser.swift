@@ -29,6 +29,7 @@ package final class Parser {
         CompileCaptureGroup.self,
         CompileCommandCaptureGroup.self,
         CompileErrorCaptureGroup.self,
+        CompileNoteCaptureGroup.self,
         CompileStoryboardCaptureGroup.self,
         CompileWarningCaptureGroup.self,
         CompileXCStringsCaptureGroup.self,

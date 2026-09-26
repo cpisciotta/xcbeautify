@@ -90,11 +90,12 @@ struct Xcbeautify: ParsableCommand {
         )
 
         while let line = readLine() {
+            let result = xcbeautifier.process(line: line)
             // Continue if a line is empty or only contains whitespace.
             let _line = line.trimmingCharacters(in: .whitespaces)
             guard !_line.isEmpty else { continue }
 
-            guard let result = xcbeautifier.process(line: line) else { continue }
+            guard let result else { continue }
 
             if report.contains(.junit), let captureGroup = result.captureGroup as? any JUnitReportable {
                 junitReporter.add(captureGroup: captureGroup)

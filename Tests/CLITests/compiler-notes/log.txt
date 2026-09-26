@@ -1,0 +1,15 @@
+/tmp/File.swift:1:1: warning: non-sendable type
+let value = 1
+    ^
+/tmp/File.swift:2:1: note: declared here
+struct Value {
+       ^
+/tmp/File.swift:3:1: note: add a conformance
+
+unrelated output
+/tmp/File.swift:4:1: error: another diagnostic
+let other = 2
+    ^
+/tmp/File.swift:5:1: note: another declaration
+struct Other {
+       ^

@@ -73,6 +73,8 @@ package struct Formatter {
             return renderer.formatCompileCommand(group: group)
         case let group as CompileErrorCaptureGroup:
             return renderer.formatCompileError(group: group)
+        case let group as CompileNoteCaptureGroup:
+            return renderer.formatCompileNote(group: group)
         case let group as CompileStoryboardCaptureGroup:
             return renderer.formatCompile(group: group)
         case let group as CompileWarningCaptureGroup:

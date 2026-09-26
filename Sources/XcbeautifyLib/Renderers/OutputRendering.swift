@@ -30,6 +30,7 @@ protocol OutputRendering {
     func formatCompileAssetCatalog(group: CompileAssetCatalogCaptureGroup) -> String
     func formatCompileCommand(group: CompileCommandCaptureGroup) -> String?
     func formatCompileError(group: CompileErrorCaptureGroup) -> String
+    func formatCompileNote(group: CompileNoteCaptureGroup) -> String
     func formatCompileXCStrings(group: CompileXCStringsCaptureGroup) -> String
     func formatCompileWarning(group: CompileWarningCaptureGroup) -> String
     func formatCopy(group: any CopyCaptureGroup) -> String
@@ -779,6 +780,11 @@ extension OutputRendering {
 
     func formatNote(group: NoteCaptureGroup) -> String {
         colored ? "note: ".bold().cyan() + group.note : "note: " + group.note
+    }
+
+    func formatCompileNote(group: CompileNoteCaptureGroup) -> String {
+        let note = colored ? "note: ".bold().cyan() : "note: "
+        return "\(group.filePath): \(note)\(group.reason)"
     }
 
     func formatDataModelCodegen(group: DataModelCodegenCaptureGroup) -> String {

@@ -368,6 +368,25 @@ struct CompileErrorCaptureGroup: CaptureGroup {
     }
 }
 
+struct CompileNoteCaptureGroup: CaptureGroup {
+    static let outputType: OutputType = .task
+
+    /// Regular expression captured groups:
+    /// $1 = file path with line and optional column
+    /// $2 = reason
+    static let regex = XCRegex(pattern: #"^(.+:\d+(?::\d+)?):\snote:\s(?!detected encoding of input file as )(.*)$"#)
+
+    let filePath: String
+    let reason: String
+
+    init?(groups: [String]) {
+        assert(groups.count == 2)
+        guard let filePath = groups[safe: 0], let reason = groups[safe: 1] else { return nil }
+        self.filePath = filePath
+        self.reason = reason
+    }
+}
+
 struct CompileStoryboardCaptureGroup: CompileFileCaptureGroup {
     static let outputType: OutputType = .task
 
