@@ -95,9 +95,9 @@ struct ParsingTests {
         let uncapturedOutput = try uncapturedOutput(for: "spi_swift_testing_full_log")
 
         #if os(macOS)
-        #expect(uncapturedOutput == 2199)
+        #expect(uncapturedOutput == 2196)
         #else
-        #expect(uncapturedOutput == 2198)
+        #expect(uncapturedOutput == 2195)
         #endif
     }
 
