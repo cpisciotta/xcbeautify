@@ -2513,7 +2513,9 @@ struct UndefinedSymbolLocationCaptureGroup: CaptureGroup {
     /// $1 = whole warning
     /// $2 = target
     /// $3 = filename
-    static let regex = XCRegex(pattern: #"^(.+ in (.+)\((.+)\.o\))$"#)
+    /// The lookahead rejects a line that doesn't end in `.o)` in linear time. Without it, a long line holding ` in `
+    /// and many parentheses, such as Xcode's "Process build tool plug-in results" output, backtracks in quadratic time.
+    static let regex = XCRegex(pattern: #"^(?=.*\.o\)$)(.+ in (.+)\((.+)\.o\))$"#)
 
     let wholeWarning: String
     let target: String

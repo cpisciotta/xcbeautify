@@ -308,4 +308,24 @@ struct CaptureGroupTests {
         #expect(SwiftTestingIssueCaptureGroup.regex.captureGroups(for: input) == nil)
         #expect(SwiftTestingIssueArgumentCaptureGroup.regex.captureGroups(for: input) != nil)
     }
+
+    @Test func matchUndefinedSymbolLocation() throws {
+        let input = "      MediaBrowser.ChatGalleryViewController.downloadImage() -> () in MediaBrowser(ChatGalleryViewController.o)"
+        let groups = try #require(UndefinedSymbolLocationCaptureGroup.regex.captureGroups(for: input))
+        #expect(groups.count == 3)
+        #expect(groups[0] == input)
+        #expect(groups[1] == "MediaBrowser")
+        #expect(groups[2] == "ChatGalleryViewController")
+    }
+
+    @Test func undefinedSymbolLocationRejectsLongLineQuickly() {
+        // Shaped like Xcode's "Process build tool plug-in results" output: ` in ` followed by many parentheses.
+        // With backtracking this took over a minute on macOS; a linear rejection takes milliseconds.
+        let paths = (0..<20000).map { "SwiftPM.SPMAbsolutePath(absolutePath: <AbsolutePath:\"/Sources/File\($0).swift\">)" }
+        let input = #"buildCommands: [SwiftPM.SPMCustomBuildCommand(displayName: Optional("Generate mocks for App in AppTests"), inputPaths: ["#
+            + paths.joined(separator: ", ") + "])]"
+        let start = ContinuousClock.now
+        #expect(UndefinedSymbolLocationCaptureGroup.regex.captureGroups(for: input) == nil)
+        #expect(ContinuousClock.now - start < .seconds(5))
+    }
 }
