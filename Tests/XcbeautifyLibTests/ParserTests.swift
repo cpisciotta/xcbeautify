@@ -233,6 +233,28 @@ struct ParserTests {
         #expect(captureGroup.numberOfIssues == 2)
     }
 
+    @Test(arguments: [
+        "✔ Test run with 1 test in 0 suites passed after 0.001 seconds.",
+        "✔ Test run with 1 test in 1 suite passed after 0.001 seconds.",
+        "━ Test run with 1 test in 1 suite passed after 0.001 seconds with 1 known issue.",
+    ])
+    func matchSwiftTestingRunCompletionWithSuites(input: String) throws {
+        let captureGroup = try #require(parser.parse(line: input) as? SwiftTestingRunCompletionCaptureGroup)
+        #expect(captureGroup.numberOfTests == 1)
+        #expect(captureGroup.totalTime == "0.001")
+    }
+
+    @Test(arguments: [
+        "✘ Test run with 6 tests in 3 suites failed after 0.002 seconds with 4 issues.",
+        "✘ Test run with 6 tests in 3 suites failed after 0.002 seconds with 4 issues (including 1 known issue).",
+    ])
+    func matchSwiftTestingRunFailedWithSuites(input: String) throws {
+        let captureGroup = try #require(parser.parse(line: input) as? SwiftTestingRunFailedCaptureGroup)
+        #expect(captureGroup.numberOfTests == 6)
+        #expect(captureGroup.totalTime == "0.002")
+        #expect(captureGroup.numberOfIssues == 4)
+    }
+
     @Test func matchSwiftTestingSuiteStarted() throws {
         let input = "􀟈  Suite SampleTestSuite started."
         let captureGroup = try #require(parser.parse(line: input) as? SwiftTestingSuiteStartedCaptureGroup)

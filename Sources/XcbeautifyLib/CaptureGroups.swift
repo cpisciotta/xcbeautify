@@ -1958,7 +1958,7 @@ struct SwiftTestingRunCompletionCaptureGroup: CaptureGroup {
     /// Regular expression to capture the number of tests and total time.
     /// $1 = number of tests
     /// $2 = total time in seconds
-    static let regex = XCRegex(pattern: #"^[^ ] +Test run with (\d+) test(?:s)? passed after ([\d.]+) seconds\.$"#)
+    static let regex = XCRegex(pattern: #"^[^ ] +Test run with (\d+) test(?:s)?(?: in \d+ suites?)? passed after ([\d.]+) seconds(?: with \d+ known issues?)?\.$"#)
 
     let numberOfTests: Int
     let totalTime: String
@@ -1979,7 +1979,7 @@ struct SwiftTestingRunFailedCaptureGroup: CaptureGroup {
     /// $1 = number of tests
     /// $2 = total time in seconds
     /// $3 = number of issues
-    static let regex = XCRegex(pattern: #"^[^ ] +Test run with (\d+) test(?:s)? failed after ([\d.]+) seconds with (\d+) issue[s]?\.$"#)
+    static let regex = XCRegex(pattern: #"^[^ ] +Test run with (\d+) test(?:s)?(?: in \d+ suites?)? failed after ([\d.]+) seconds with (\d+) issue[s]?(?: \(including \d+ known issues?\))?\.$"#)
 
     let numberOfTests: Int
     let totalTime: String
