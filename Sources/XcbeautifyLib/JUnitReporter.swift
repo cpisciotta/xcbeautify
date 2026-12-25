@@ -109,13 +109,14 @@ private struct Testsuites: Encodable, DynamicNodeEncoding {
         case name
         case tests
         case failures
+        case skipped
         case testsuites = "testsuite"
     }
 
     static func nodeEncoding(for key: any CodingKey) -> XMLEncoder.NodeEncoding {
         let key = CodingKeys(stringValue: key.stringValue)!
         switch key {
-        case .failures, .name, .tests:
+        case .failures, .name, .skipped, .tests:
             return .attribute
 
         case .testsuites:
@@ -128,6 +129,10 @@ private struct Testsuites: Encodable, DynamicNodeEncoding {
         try container.encode(name, forKey: .name)
         try container.encode(testsuites.reduce(into: 0) { $0 += $1.testcases.count }, forKey: .tests)
         try container.encode(testsuites.reduce(into: 0) { $0 += $1.testcases.count(where: { $0.failure != nil }) }, forKey: .failures)
+        let skipped = testsuites.reduce(into: 0) { $0 += $1.testcases.count(where: { $0.skipped != nil }) }
+        if skipped > 0 {
+            try container.encode(skipped, forKey: .skipped)
+        }
         try container.encode(testsuites, forKey: .testsuites)
     }
 }
@@ -140,13 +145,14 @@ private struct Testsuite: Encodable, DynamicNodeEncoding {
         case name
         case tests
         case failures
+        case skipped
         case testcases = "testcase"
     }
 
     static func nodeEncoding(for key: any CodingKey) -> XMLEncoder.NodeEncoding {
         let key = CodingKeys(stringValue: key.stringValue)!
         switch key {
-        case .failures, .name, .tests:
+        case .failures, .name, .skipped, .tests:
             return .attribute
 
         case .testcases:
@@ -159,6 +165,10 @@ private struct Testsuite: Encodable, DynamicNodeEncoding {
         try container.encode(name, forKey: .name)
         try container.encode(testcases.count, forKey: .tests)
         try container.encode(testcases.count(where: { $0.failure != nil }), forKey: .failures)
+        let skipped = testcases.count(where: { $0.skipped != nil })
+        if skipped > 0 {
+            try container.encode(skipped, forKey: .skipped)
+        }
         try container.encode(testcases, forKey: .testcases)
     }
 }
