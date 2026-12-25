@@ -13,7 +13,7 @@ import Testing
 
 struct JUnitReporterTests {
     private let expectedMacOsXml = """
-    <testsuites name="All tests" tests="85" failures="3">
+    <testsuites name="All tests" tests="85" failures="3" skipped="1">
         <testsuite name="XcbeautifyLibTests.OutputHandlerTests" tests="6" failures="0">
             <testcase classname="XcbeautifyLibTests.OutputHandlerTests" name="testEarlyReturnIfEmptyString" time="0.054" />
             <testcase classname="XcbeautifyLibTests.OutputHandlerTests" name="testPrintAllOutputTypeByDefault" time="0.000" />
@@ -22,7 +22,7 @@ struct JUnitReporterTests {
             <testcase classname="XcbeautifyLibTests.OutputHandlerTests" name="testPrintTestResultTooIfIsCIAndQuiet" time="0.000" />
             <testcase classname="XcbeautifyLibTests.OutputHandlerTests" name="testPrintTestResultTooIfIsCIAndQuieter" time="0.000" />
         </testsuite>
-        <testsuite name="XcbeautifyLibTests.XcbeautifyLibTests" tests="77" failures="1">
+        <testsuite name="XcbeautifyLibTests.XcbeautifyLibTests" tests="77" failures="1" skipped="1">
             <testcase classname="XcbeautifyLibTests.XcbeautifyLibTests" name="testAggregateTarget">
                 <failure message="/Users/andres/Git/xcbeautify/Tests/XcbeautifyLibTests/XcbeautifyLibTests.swift:13 - XCTAssertEqual failed: (&quot;Optional(&quot;Aggregate target Be Aggro of project AggregateExample with configuration Debug&quot;)&quot;) is not equal to (&quot;Optional(&quot;failing Aggregate target Be Aggro of project AggregateExample with configuration Debug&quot;)&quot;)" />
             </testcase>
@@ -119,8 +119,8 @@ struct JUnitReporterTests {
     """
 
     private let expectedLinuxXml = """
-    <testsuites name="All tests" tests="85" failures="3">
-        <testsuite name="-[XcbeautifyLibTests" tests="83" failures="1">
+    <testsuites name="All tests" tests="85" failures="3" skipped="1">
+        <testsuite name="-[XcbeautifyLibTests" tests="83" failures="1" skipped="1">
             <testcase classname="-[XcbeautifyLibTests" name="OutputHandlerTests testEarlyReturnIfEmptyString]" time="0.054" />
             <testcase classname="-[XcbeautifyLibTests" name="OutputHandlerTests testPrintAllOutputTypeByDefault]" time="0.000" />
             <testcase classname="-[XcbeautifyLibTests" name="OutputHandlerTests testPrintOnlyTasksWithError]" time="0.000" />
@@ -243,7 +243,7 @@ struct JUnitReporterTests {
     }
 
     private let expectedParallelXml = """
-    <testsuites name="PARALLEL_TESTS" tests="21" failures="1">
+    <testsuites name="PARALLEL_TESTS" tests="21" failures="1" skipped="1">
         <testsuite name="URL_OutgoingEmailTests" tests="2" failures="0">
             <testcase classname="URL_OutgoingEmailTests" name="test_outgoingEmailLinkName_urlContainsQueryItem_valueIsReturned" time="0.002" />
             <testcase classname="URL_OutgoingEmailTests" name="test_outgoingEmailToken_urlContainsQueryItem_valueIsReturned" time="0.003" />
@@ -268,7 +268,7 @@ struct JUnitReporterTests {
         <testsuite name="Event_EmailTests" tests="1" failures="0">
             <testcase classname="Event_EmailTests" name="test_path_isCorrectValue" time="0.001" />
         </testsuite>
-        <testsuite name="UserCoordinatorTests" tests="11" failures="0">
+        <testsuite name="UserCoordinatorTests" tests="11" failures="0" skipped="1">
             <testcase classname="UserCoordinatorTests" name="test_loginWithEmailPasswordAndSSO_callsAuthenticationService_thenCallsCompletion" time="0.015" />
             <testcase classname="UserCoordinatorTests" name="test_refreshLoginToken_failure_completionIsCalled" time="0.012" />
             <testcase classname="UserCoordinatorTests" name="test_refreshLoginToken_failure_recordsError" time="0.014" />
@@ -304,7 +304,7 @@ struct JUnitReporterTests {
 
     #if os(macOS)
     private let expectedSwiftTestingXML_macOS = """
-    <testsuites name="All tests" tests="464" failures="2">
+    <testsuites name="All tests" tests="464" failures="2" skipped="2">
         <testsuite name="TestingTests.IssueTests" tests="54" failures="0">
             <testcase classname="TestingTests.IssueTests" name="testCastAsAnyProtocol" time="0.004" />
             <testcase classname="TestingTests.IssueTests" name="testCEnumDescription" time="0.002" />
@@ -426,7 +426,7 @@ struct JUnitReporterTests {
             <testcase classname="TestingTests.RunnerTests" name="testYieldsIssueWhenErrorThrownFromParallelizedTest" time="0.043" />
             <testcase classname="TestingTests.RunnerTests" name="testYieldsIssueWhenErrorThrownFromTestCase" time="0.044" />
         </testsuite>
-        <testsuite name="SwiftTesting" tests="351" failures="2">
+        <testsuite name="SwiftTesting" tests="351" failures="2" skipped="2">
             <testcase classname="SwiftTesting" name="&quot;Repeated calls to #expect() run in reasonable time&quot;">
                 <skipped message="time-sensitive" />
             </testcase>
