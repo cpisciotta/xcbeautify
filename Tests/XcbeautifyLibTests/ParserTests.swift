@@ -417,6 +417,19 @@ struct ParserTests {
         }
     }
 
+    @Test func matchPackageGraphResolvedItemWithBranch() throws {
+        let input = "  MyPackage: git@github.com:MyOrg/MyPackage.git @ my-branch (abc1234)"
+        let captureGroup = try #require(parser.parse(line: input) as? PackageGraphResolvedItemCaptureGroup)
+        #expect(captureGroup.packageName == "MyPackage")
+        #expect(captureGroup.packageURL == "git@github.com:MyOrg/MyPackage.git")
+        #expect(captureGroup.packageVersion == "my-branch (abc1234)")
+    }
+
+    @Test func packageRowDoesNotCaptureFollowingWarning() {
+        _ = parser.parse(line: "  MyPackage: https://github.com/MyOrg/MyPackage.git @ 1.2.3")
+        #expect(parser.parse(line: "warning: Modules/Service @ startup (deprecated)") is GenericWarningCaptureGroup)
+    }
+
     @Test func uIFailingTestCaptureGroup() throws {
         let input = "    t =    10.13s Assertion Failure: <unknown>:0: App crashed in <external symbol>"
         let captureGroup = try #require(parser.parse(line: input) as? UIFailingTestCaptureGroup)
