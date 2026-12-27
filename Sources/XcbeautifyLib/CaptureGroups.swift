@@ -1195,8 +1195,8 @@ struct PackageGraphResolvedItemCaptureGroup: CaptureGroup {
     /// Regular expression captures groups:
     /// $1 = package name
     /// $2 = package url
-    /// $3 = package version
-    static let regex = XCRegex(pattern: #"^\s*([^\s:]+):\s([^ ]+)\s@\s(\d+\.\d+\.\d+)"#)
+    /// $3 = package version, or branch and revision
+    static let regex = XCRegex(pattern: #"^\s*([^\s:]+):\s([^ ]+)\s@\s(\S+\s\([0-9a-f]{7,}\)|\d+\.\d+\.\d+)"#)
 
     let packageName: String
     let packageURL: String
