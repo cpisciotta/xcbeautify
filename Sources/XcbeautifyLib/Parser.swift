@@ -143,6 +143,7 @@ package final class Parser {
         WillNotBeCodeSignedCaptureGroup.self,
         WriteAuxiliaryFileCaptureGroup.self,
         WriteFileCaptureGroup.self,
+        XcodebuildDestinationCaptureGroup.self,
         XcodebuildErrorCaptureGroup.self,
         // END SORT
     ]

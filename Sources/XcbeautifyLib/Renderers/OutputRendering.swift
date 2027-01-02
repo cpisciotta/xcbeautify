@@ -129,6 +129,7 @@ protocol OutputRendering {
     func formatSwiftDriverCompilationTarget(group: SwiftDriverCompilationTarget) -> String?
     func formatMkDirCaptureGroup(group: MkDirCaptureGroup) -> String?
     func formatNote(group: NoteCaptureGroup) -> String
+    func formatXcodebuildDestination(group: XcodebuildDestinationCaptureGroup) -> String
 }
 
 extension OutputRendering {
@@ -779,6 +780,10 @@ extension OutputRendering {
 
     func formatNote(group: NoteCaptureGroup) -> String {
         colored ? "note: ".bold().cyan() + group.note : "note: " + group.note
+    }
+
+    func formatXcodebuildDestination(group: XcodebuildDestinationCaptureGroup) -> String {
+        Format.indent + group.message
     }
 
     func formatDataModelCodegen(group: DataModelCodegenCaptureGroup) -> String {

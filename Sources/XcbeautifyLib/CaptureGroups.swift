@@ -2618,6 +2618,25 @@ struct WriteFileCaptureGroup: CaptureGroup {
     }
 }
 
+/// The lines `xcodebuild` prints after
+/// `xcodebuild: error: Unable to find a device matching the provided destination specifier:`,
+/// naming the requested destination and the destinations that are available.
+struct XcodebuildDestinationCaptureGroup: CaptureGroup {
+    static let outputType: OutputType = .error
+
+    /// Regular expression captured groups:
+    /// $1 = destination line, without its leading tabs
+    static let regex = XCRegex(pattern: #"^\t+(\{ platform:.*\}|The requested device could not be found because no available devices matched the request\.|Available destinations for the ".*" scheme:)$"#)
+
+    let message: String
+
+    init?(groups: [String]) {
+        assert(groups.count >= 1)
+        guard let message = groups[safe: 0] else { return nil }
+        self.message = message
+    }
+}
+
 struct XcodebuildErrorCaptureGroup: ErrorCaptureGroup {
     static let outputType: OutputType = .error
 

@@ -656,6 +656,11 @@ struct TerminalRendererTests {
         #expect(formatted == "[x] xcodebuild: error: Existing file at -resultBundlePath \"/output/file.xcresult\"")
     }
 
+    @Test func xcodebuildDestination() {
+        let formatted = noColoredFormatted("\t\t{ platform:iOS Simulator, OS:26.0, name:iPhone 12 mini }")
+        #expect(formatted == "    { platform:iOS Simulator, OS:26.0, name:iPhone 12 mini }")
+    }
+
     @Test func xcodeprojError() {
         // Given
         let errorText = #"/path/to/project.xcodeproj: error: No signing certificate "iOS Distribution" found: No "iOS Distribution" signing certificate matching team ID "xxxxx" with a private key was found. (in target 'target' from project 'project')"#
