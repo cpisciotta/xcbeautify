@@ -245,6 +245,8 @@ package struct Formatter {
             return renderer.formatValidate(group: group)
         case let group as ValidateEmbeddedBinaryCaptureGroup:
             return renderer.formatValidateEmbeddedBinary(group: group)
+        case let group as XcodebuildDestinationCaptureGroup:
+            return renderer.formatXcodebuildDestination(group: group)
         case let group as XcodebuildErrorCaptureGroup:
             return renderer.formatError(group: group)
         case let group as SwiftDriverJobDiscoveryEmittingModuleCaptureGroup:

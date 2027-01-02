@@ -448,6 +448,12 @@ struct ParserTests {
         #expect(captureGroup.wholeError == input)
     }
 
+    @Test func xcodebuildDestination() throws {
+        let input = "\t\t{ platform:iOS Simulator, OS:26.0, name:iPhone 12 mini }"
+        let captureGroup = try #require(parser.parse(line: input) as? XcodebuildDestinationCaptureGroup)
+        #expect(captureGroup.message == "{ platform:iOS Simulator, OS:26.0, name:iPhone 12 mini }")
+    }
+
     @Test func matchDataModelCodegen() throws {
         let inputs = [
             ("/path/to/data/model/something", "target", "Project"),
